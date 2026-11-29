@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.jupyter/
+data/*.parquet
+data/tmp_*.parquet
+check_sweep.py
+check_tlc.py
+test_decision_layer.py
+test_df_gnn.py
+test_expectile.py
+run_all_checks.py

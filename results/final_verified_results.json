@@ -1,0 +1,842 @@
+{
+  "df_setting": [
+    "df_gnn",
+    1.0,
+    0.5,
+    0.25,
+    0.04
+  ],
+  "sep_duals": [
+    1.0124525261497674,
+    0.9841130585430367,
+    0.9966257765485629,
+    0.9878907674353177
+  ],
+  "limiting_cases": {
+    "Zero Fleet (F=0)": {
+      "Requests": 6648.0,
+      "Served": 0.0,
+      "Expired (SLA viol.)": 6648.0,
+      "Service rate (%)": 0.0,
+      "Wait / served (min)": 0.0,
+      "Wait / request (min)": 5.0,
+      "Empty miles": 0.0,
+      "Empty mi / served": 0.0,
+      "Paper reward (pickups - 0.05*mi)": 0.0,
+      "Horizon cost J (req-eq)": 6648.0,
+      "Horizon cost ($)": 66480.0,
+      "Hard constraint viol.": 0
+    },
+    "Zero Demand (d=0)": {
+      "Requests": 0.0,
+      "Served": 0.0,
+      "Expired (SLA viol.)": 0.0,
+      "Service rate (%)": 0.0,
+      "Wait / served (min)": 0.0,
+      "Wait / request (min)": 0.0,
+      "Empty miles": 0.0,
+      "Empty mi / served": 0.0,
+      "Paper reward (pickups - 0.05*mi)": 0.0,
+      "Horizon cost J (req-eq)": 0.0,
+      "Horizon cost ($)": 0.0,
+      "Hard constraint viol.": 0
+    },
+    "Saturated Fleet (F=4000)": {
+      "Requests": 6648.0,
+      "Served": 6648.0,
+      "Expired (SLA viol.)": 0.0,
+      "Service rate (%)": 100.0,
+      "Wait / served (min)": 0.0,
+      "Wait / request (min)": 0.0,
+      "Empty miles": 0.0,
+      "Empty mi / served": 0.0,
+      "Paper reward (pickups - 0.05*mi)": 6648.0,
+      "Horizon cost J (req-eq)": 0.0,
+      "Horizon cost ($)": 0.0,
+      "Hard constraint viol.": 0
+    },
+    "Infinite Reb. Cost (c_m=1e6)": {
+      "Requests": 6648.0,
+      "Served": 4055.0,
+      "Expired (SLA viol.)": 2593.0,
+      "Service rate (%)": 60.99578820697954,
+      "Wait / served (min)": 1.9876695437731196,
+      "Wait / request (min)": 3.1626052948255112,
+      "Empty miles": 0.0,
+      "Empty mi / served": 0.0,
+      "Paper reward (pickups - 0.05*mi)": 4055.0,
+      "Horizon cost J (req-eq)": 2754.2,
+      "Horizon cost ($)": 27542.0,
+      "Hard constraint viol.": 0
+    },
+    "Myopic Collapse (H=1)": {
+      "Requests": 6648.0,
+      "Served": 3694.0,
+      "Expired (SLA viol.)": 2954.0,
+      "Service rate (%)": 55.565583634175695,
+      "Wait / served (min)": 1.9612885760693015,
+      "Wait / request (min)": 3.311522262334537,
+      "Empty miles": 0.0,
+      "Empty mi / served": 0.0,
+      "Paper reward (pickups - 0.05*mi)": 3694.0,
+      "Horizon cost J (req-eq)": 3098.9,
+      "Horizon cost ($)": 30989.0,
+      "Hard constraint viol.": 0
+    }
+  },
+  "main_results": {
+    "Myopic Greedy (H=1)": {
+      "Requests": 88100.0,
+      "Served": 52590.0,
+      "Expired (SLA viol.)": 35510.0,
+      "Service rate (%)": 59.693530079455165,
+      "Wait / served (min)": 1.735596120935539,
+      "Wait / request (min)": 3.051362088535755,
+      "Empty miles": 0.0,
+      "Empty mi / served": 0.0,
+      "Paper reward (pickups - 0.05*mi)": 52590.0,
+      "Horizon cost J (req-eq)": 37335.5,
+      "Horizon cost ($)": 373355.0,
+      "Hard constraint viol.": 0.0
+    },
+    "ED Heuristic Rule": {
+      "Requests": 88100.0,
+      "Served": 57850.0,
+      "Expired (SLA viol.)": 30250.0,
+      "Service rate (%)": 65.66401816118048,
+      "Wait / served (min)": 1.296456352636128,
+      "Wait / request (min)": 2.568104426787741,
+      "Empty miles": 2862.9117593227775,
+      "Empty mi / served": 0.04948853516547584,
+      "Paper reward (pickups - 0.05*mi)": 57706.85441203386,
+      "Horizon cost J (req-eq)": 31893.145587966137,
+      "Horizon cost ($)": 318931.4558796614,
+      "Hard constraint viol.": 0.0
+    },
+    "Vanilla": {
+      "Requests": 88100.0,
+      "Served": 58587.0,
+      "Expired (SLA viol.)": 29513.0,
+      "Service rate (%)": 66.5005675368899,
+      "Wait / served (min)": 1.7909263147114547,
+      "Wait / request (min)": 2.8659477866061294,
+      "Empty miles": 1532.038680445814,
+      "Empty mi / served": 0.02614980593725253,
+      "Paper reward (pickups - 0.05*mi)": 58510.39806597771,
+      "Horizon cost J (req-eq)": 31688.101934022292,
+      "Horizon cost ($)": 316881.01934022293,
+      "Hard constraint viol.": 0.0
+    },
+    "Previous ridge": {
+      "Requests": 88100.0,
+      "Served": 58960.0,
+      "Expired (SLA viol.)": 29140.0,
+      "Service rate (%)": 66.92395005675368,
+      "Wait / served (min)": 1.781970827679783,
+      "Wait / request (min)": 2.8463677639046536,
+      "Empty miles": 1680.4359882224526,
+      "Empty mi / served": 0.028501288809743088,
+      "Paper reward (pickups - 0.05*mi)": 58875.97820058888,
+      "Horizon cost J (req-eq)": 31325.321799411122,
+      "Horizon cost ($)": 313253.21799411124,
+      "Hard constraint viol.": 0.0
+    },
+    "Revised ridge": {
+      "Requests": 88100.0,
+      "Served": 58843.0,
+      "Expired (SLA viol.)": 29257.0,
+      "Service rate (%)": 66.79114642451759,
+      "Wait / served (min)": 1.8178882789796578,
+      "Wait / request (min)": 2.8746311010215666,
+      "Empty miles": 1642.5770384017933,
+      "Empty mi / served": 0.027914569930183594,
+      "Paper reward (pickups - 0.05*mi)": 58760.87114807991,
+      "Horizon cost J (req-eq)": 31478.52885192009,
+      "Horizon cost ($)": 314785.2885192009,
+      "Hard constraint viol.": 0.0
+    },
+    "GNN": {
+      "Requests": 88100.0,
+      "Served": 58678.0,
+      "Expired (SLA viol.)": 29422.0,
+      "Service rate (%)": 66.6038592508513,
+      "Wait / served (min)": 1.8290500698728656,
+      "Wait / request (min)": 2.8880249716231554,
+      "Empty miles": 1550.5492449694189,
+      "Empty mi / served": 0.026424711901724986,
+      "Paper reward (pickups - 0.05*mi)": 58600.47253775153,
+      "Horizon cost J (req-eq)": 31646.027462248472,
+      "Horizon cost ($)": 316460.2746224847,
+      "Hard constraint viol.": 0.0
+    },
+    "Average + revised MPC": {
+      "Requests": 88100.0,
+      "Served": 58673.0,
+      "Expired (SLA viol.)": 29427.0,
+      "Service rate (%)": 66.59818388195232,
+      "Wait / served (min)": 1.41419392224703,
+      "Wait / request (min)": 2.611918274687855,
+      "Empty miles": 1382.833289853424,
+      "Empty mi / served": 0.02356847766184487,
+      "Paper reward (pickups - 0.05*mi)": 58603.85833550733,
+      "Horizon cost J (req-eq)": 31155.641664492672,
+      "Horizon cost ($)": 311556.4166449267,
+      "Hard constraint viol.": 0.0
+    },
+    "GNN + revised MPC": {
+      "Requests": 88100.0,
+      "Served": 58795.0,
+      "Expired (SLA viol.)": 29305.0,
+      "Service rate (%)": 66.7366628830874,
+      "Wait / served (min)": 1.4647504039459138,
+      "Wait / request (min)": 2.6406923950056753,
+      "Empty miles": 1458.8660598200945,
+      "Empty mi / served": 0.024812757204185635,
+      "Paper reward (pickups - 0.05*mi)": 58722.05669700899,
+      "Horizon cost J (req-eq)": 31100.343302991005,
+      "Horizon cost ($)": 311003.43302991,
+      "Hard constraint viol.": 0.0
+    },
+    "GNN + Pareto Value-MPC": {
+      "Requests": 88100.0,
+      "Served": 58837.0,
+      "Expired (SLA viol.)": 29263.0,
+      "Service rate (%)": 66.78433598183882,
+      "Wait / served (min)": 1.4563115046654316,
+      "Wait / request (min)": 2.633371169125993,
+      "Empty miles": 1463.7206366724872,
+      "Empty mi / served": 0.02487755386359752,
+      "Paper reward (pickups - 0.05*mi)": 58763.813968166374,
+      "Horizon cost J (req-eq)": 31049.886031833626,
+      "Horizon cost ($)": 310498.8603183363,
+      "Hard constraint viol.": 0.0
+    },
+    "DF-GNN + Original MPC": {
+      "Requests": 88100.0,
+      "Served": 58789.0,
+      "Expired (SLA viol.)": 29311.0,
+      "Service rate (%)": 66.72985244040862,
+      "Wait / served (min)": 1.8073959414176122,
+      "Wait / request (min)": 2.8695800227014754,
+      "Empty miles": 1618.2595172023061,
+      "Empty mi / served": 0.027526569888964025,
+      "Paper reward (pickups - 0.05*mi)": 58708.08702413989,
+      "Horizon cost J (req-eq)": 31517.012975860114,
+      "Horizon cost ($)": 315170.12975860114,
+      "Hard constraint viol.": 0.0
+    },
+    "Seasonal MSE-GNN + Value-MPC": {
+      "Requests": 88100.0,
+      "Served": 59060.0,
+      "Expired (SLA viol.)": 29040.0,
+      "Service rate (%)": 67.03745743473326,
+      "Wait / served (min)": 1.4490348797832713,
+      "Wait / request (min)": 2.6195232690124857,
+      "Empty miles": 1851.736012609658,
+      "Empty mi / served": 0.03135347125989939,
+      "Paper reward (pickups - 0.05*mi)": 58967.41319936952,
+      "Horizon cost J (req-eq)": 30844.186800630483,
+      "Horizon cost ($)": 308441.86800630484,
+      "Hard constraint viol.": 0.0
+    },
+    "DF-GNN + Value-MPC": {
+      "Requests": 88100.0,
+      "Served": 59212.0,
+      "Expired (SLA viol.)": 28888.0,
+      "Service rate (%)": 67.2099886492622,
+      "Wait / served (min)": 1.4279200162129297,
+      "Wait / request (min)": 2.599205448354143,
+      "Empty miles": 1895.6728195403066,
+      "Empty mi / served": 0.03201501080085636,
+      "Paper reward (pickups - 0.05*mi)": 59117.21635902298,
+      "Horizon cost J (req-eq)": 30673.783640977017,
+      "Horizon cost ($)": 306737.8364097702,
+      "Hard constraint viol.": 0.0
+    },
+    "Oracle MPC (H=6 Hindsight)": {
+      "Requests": 88100.0,
+      "Served": 61281.0,
+      "Expired (SLA viol.)": 26819.0,
+      "Service rate (%)": 69.55845629965948,
+      "Wait / served (min)": 1.5184967608230937,
+      "Wait / request (min)": 2.5783200908059025,
+      "Empty miles": 1946.8126798868084,
+      "Empty mi / served": 0.031768618003733755,
+      "Paper reward (pickups - 0.05*mi)": 61183.65936600566,
+      "Horizon cost J (req-eq)": 28777.440633994338,
+      "Horizon cost ($)": 287774.4063399434,
+      "Hard constraint viol.": 0.0
+    },
+    "Oracle + Value-MPC (H=6 Bound)": {
+      "Requests": 88100.0,
+      "Served": 61069.0,
+      "Expired (SLA viol.)": 27031.0,
+      "Service rate (%)": 69.3178206583428,
+      "Wait / served (min)": 1.2520263963713176,
+      "Wait / request (min)": 2.4019863791146423,
+      "Empty miles": 1956.965420304735,
+      "Empty mi / served": 0.03204515253737142,
+      "Paper reward (pickups - 0.05*mi)": 60971.15172898476,
+      "Horizon cost J (req-eq)": 28658.04827101524,
+      "Horizon cost ($)": 286580.4827101524,
+      "Hard constraint viol.": 0.0
+    }
+  },
+  "trajectory_shifts": {
+    "total_epochs": 8641,
+    "dfv_vs_vanilla_any_changed_epochs": 6028,
+    "dfv_vs_vanilla_service_changed_epochs": 5764,
+    "dfv_vs_vanilla_reb_changed_epochs": 1632,
+    "dfv_vs_mse_gnn_any_changed_epochs": 5993,
+    "vanilla_reb_matrix": [
+      [
+        0,
+        102,
+        81,
+        195
+      ],
+      [
+        297,
+        0,
+        9,
+        251
+      ],
+      [
+        210,
+        29,
+        0,
+        281
+      ],
+      [
+        81,
+        34,
+        148,
+        0
+      ]
+    ],
+    "ed_reb_matrix": [
+      [
+        0,
+        414,
+        198,
+        102
+      ],
+      [
+        607,
+        0,
+        206,
+        133
+      ],
+      [
+        611,
+        177,
+        0,
+        126
+      ],
+      [
+        72,
+        247,
+        506,
+        0
+      ]
+    ],
+    "dfv_reb_matrix": [
+      [
+        0,
+        134,
+        181,
+        197
+      ],
+      [
+        377,
+        0,
+        62,
+        268
+      ],
+      [
+        279,
+        94,
+        0,
+        235
+      ],
+      [
+        71,
+        129,
+        133,
+        0
+      ]
+    ],
+    "oracle_reb_matrix": [
+      [
+        0,
+        140,
+        204,
+        211
+      ],
+      [
+        343,
+        0,
+        61,
+        301
+      ],
+      [
+        217,
+        105,
+        0,
+        229
+      ],
+      [
+        121,
+        130,
+        138,
+        0
+      ]
+    ]
+  },
+  "forecast_mae": {
+    "Vanilla": [
+      0.5601779381667951,
+      0.5601897929734128,
+      0.5602138302320573,
+      0.5602368249825821,
+      0.5602238383100059
+    ],
+    "Previous ridge": [
+      0.549192113719235,
+      0.5500060485175504,
+      0.5506272087083831,
+      0.5513348535310266,
+      0.552080754552929
+    ],
+    "Revised ridge": [
+      0.5339156712117271,
+      0.5348642204613887,
+      0.5353951483733417,
+      0.5358525715639756,
+      0.5365544748139064
+    ],
+    "GNN (MSE)": [
+      0.5398775709143478,
+      0.5447222211514091,
+      0.5428626326225011,
+      0.5446920917596039,
+      0.5466423417545155
+    ],
+    "Seasonal GNN (MSE)": [
+      0.5441808922893008,
+      0.5394127686581371,
+      0.5409158080064851,
+      0.539260974088105,
+      0.5417703561044206
+    ],
+    "DF-GNN (Decision-Trained)": [
+      0.5619158278110686,
+      0.5568410077081474,
+      0.5584265430321722,
+      0.5565607048316896,
+      0.5590629390713433
+    ]
+  },
+  "unseen_regimes": {
+    "Midtown Stochastic Congestion": {
+      "Myopic Greedy (H=1)": {
+        "Requests": 88100.0,
+        "Served": 50400.0,
+        "Expired (SLA viol.)": 37700.0,
+        "Service rate (%)": 57.20771850170261,
+        "Wait / served (min)": 1.6356150793650794,
+        "Wait / request (min)": 3.075312145289444,
+        "Empty miles": 0.0,
+        "Empty mi / served": 0.0,
+        "Paper reward (pickups - 0.05*mi)": 50400.0,
+        "Horizon cost J (req-eq)": 39348.7,
+        "Horizon cost ($)": 393487.0,
+        "Hard constraint viol.": 0
+      },
+      "ED Heuristic Rule": {
+        "Requests": 88100.0,
+        "Served": 56382.0,
+        "Expired (SLA viol.)": 31718.0,
+        "Service rate (%)": 63.99772985244041,
+        "Wait / served (min)": 1.3263098151892447,
+        "Wait / request (min)": 2.648921679909194,
+        "Empty miles": 2174.431594123177,
+        "Empty mi / served": 0.03856605998586742,
+        "Paper reward (pickups - 0.05*mi)": 56273.27842029384,
+        "Horizon cost J (req-eq)": 33322.32157970616,
+        "Horizon cost ($)": 333223.21579706157,
+        "Hard constraint viol.": 0
+      },
+      "Vanilla": {
+        "Requests": 88100.0,
+        "Served": 55328.0,
+        "Expired (SLA viol.)": 32772.0,
+        "Service rate (%)": 62.801362088535754,
+        "Wait / served (min)": 1.9253361769809139,
+        "Wait / request (min)": 3.0690692395005676,
+        "Empty miles": 1115.285660350149,
+        "Empty mi / served": 0.020157707857687772,
+        "Paper reward (pickups - 0.05*mi)": 55272.23571698249,
+        "Horizon cost J (req-eq)": 34958.26428301751,
+        "Horizon cost ($)": 349582.6428301751,
+        "Hard constraint viol.": 0
+      },
+      "GNN + revised MPC": {
+        "Requests": 88100.0,
+        "Served": 55388.0,
+        "Expired (SLA viol.)": 32712.0,
+        "Service rate (%)": 62.869466515323495,
+        "Wait / served (min)": 1.5449194771430634,
+        "Wait / request (min)": 2.827809307604994,
+        "Empty miles": 1134.7403002995425,
+        "Empty mi / served": 0.02048711454285301,
+        "Paper reward (pickups - 0.05*mi)": 55331.26298498502,
+        "Horizon cost J (req-eq)": 34480.13701501498,
+        "Horizon cost ($)": 344801.3701501498,
+        "Hard constraint viol.": 0
+      },
+      "GNN + Pareto Value-MPC": {
+        "Requests": 88100.0,
+        "Served": 55306.0,
+        "Expired (SLA viol.)": 32794.0,
+        "Service rate (%)": 62.77639046538025,
+        "Wait / served (min)": 1.5353668679709254,
+        "Wait / request (min)": 2.825028376844495,
+        "Empty miles": 1168.2607775816005,
+        "Empty mi / served": 0.021123581122872753,
+        "Paper reward (pickups - 0.05*mi)": 55247.58696112092,
+        "Horizon cost J (req-eq)": 34550.71303887908,
+        "Horizon cost ($)": 345507.13038879086,
+        "Hard constraint viol.": 0
+      },
+      "DF-GNN + Value-MPC": {
+        "Requests": 88100.0,
+        "Served": 55636.0,
+        "Expired (SLA viol.)": 32464.0,
+        "Service rate (%)": 63.15096481271283,
+        "Wait / served (min)": 1.5060392551585304,
+        "Wait / request (min)": 2.7935300794551647,
+        "Empty miles": 1583.40001991623,
+        "Empty mi / served": 0.028459990292548528,
+        "Paper reward (pickups - 0.05*mi)": 55556.829999004185,
+        "Horizon cost J (req-eq)": 34218.97000099582,
+        "Horizon cost ($)": 342189.7000099582,
+        "Hard constraint viol.": 0
+      },
+      "Oracle + Value-MPC (H=6 Bound)": {
+        "Requests": 88100.0,
+        "Served": 57311.0,
+        "Expired (SLA viol.)": 30789.0,
+        "Service rate (%)": 65.0522133938706,
+        "Wait / served (min)": 1.4881087400324544,
+        "Wait / request (min)": 2.7154370034052215,
+        "Empty miles": 1559.3841080435523,
+        "Empty mi / served": 0.02720915894057951,
+        "Paper reward (pickups - 0.05*mi)": 57233.03079459782,
+        "Horizon cost J (req-eq)": 32572.669205402177,
+        "Horizon cost ($)": 325726.69205402175,
+        "Hard constraint viol.": 0
+      }
+    },
+    "Midtown Scarce Fleet (F=16)": {
+      "Myopic Greedy (H=1)": {
+        "Requests": 88100.0,
+        "Served": 39224.0,
+        "Expired (SLA viol.)": 48876.0,
+        "Service rate (%)": 44.52213393870601,
+        "Wait / served (min)": 2.1140118294921475,
+        "Wait / request (min)": 3.715096481271283,
+        "Empty miles": 0.0,
+        "Empty mi / served": 0.0,
+        "Paper reward (pickups - 0.05*mi)": 39224.0,
+        "Horizon cost J (req-eq)": 50534.4,
+        "Horizon cost ($)": 505344.0,
+        "Hard constraint viol.": 0
+      },
+      "ED Heuristic Rule": {
+        "Requests": 88100.0,
+        "Served": 43491.0,
+        "Expired (SLA viol.)": 44609.0,
+        "Service rate (%)": 49.365493757094214,
+        "Wait / served (min)": 1.843369892621462,
+        "Wait / request (min)": 3.4417139614074914,
+        "Empty miles": 1902.6306278021634,
+        "Empty mi / served": 0.04374768636734413,
+        "Paper reward (pickups - 0.05*mi)": 43395.86846860989,
+        "Horizon cost J (req-eq)": 46307.53153139011,
+        "Horizon cost ($)": 463075.31531390105,
+        "Hard constraint viol.": 0
+      },
+      "Vanilla": {
+        "Requests": 88100.0,
+        "Served": 43304.0,
+        "Expired (SLA viol.)": 44796.0,
+        "Service rate (%)": 49.15323496027242,
+        "Wait / served (min)": 2.3675641973027894,
+        "Wait / request (min)": 3.706072644721907,
+        "Empty miles": 554.5612749813406,
+        "Empty mi / served": 0.012806236721350004,
+        "Paper reward (pickups - 0.05*mi)": 43276.27193625093,
+        "Horizon cost J (req-eq)": 46874.22806374907,
+        "Horizon cost ($)": 468742.2806374907,
+        "Hard constraint viol.": 0
+      },
+      "GNN + revised MPC": {
+        "Requests": 88100.0,
+        "Served": 43662.0,
+        "Expired (SLA viol.)": 44438.0,
+        "Service rate (%)": 49.559591373439275,
+        "Wait / served (min)": 1.7733956300673355,
+        "Wait / request (min)": 3.4009080590238367,
+        "Empty miles": 642.9738321447987,
+        "Empty mi / served": 0.014726165364499994,
+        "Paper reward (pickups - 0.05*mi)": 43629.85130839276,
+        "Horizon cost J (req-eq)": 46018.74869160724,
+        "Horizon cost ($)": 460187.4869160724,
+        "Hard constraint viol.": 0
+      },
+      "GNN + Pareto Value-MPC": {
+        "Requests": 88100.0,
+        "Served": 43646.0,
+        "Expired (SLA viol.)": 44454.0,
+        "Service rate (%)": 49.541430192962544,
+        "Wait / served (min)": 1.7402511112129404,
+        "Wait / request (min)": 3.385073779795687,
+        "Empty miles": 635.0948135201874,
+        "Empty mi / served": 0.014551042787888635,
+        "Paper reward (pickups - 0.05*mi)": 43614.245259323994,
+        "Horizon cost J (req-eq)": 46004.854740676004,
+        "Horizon cost ($)": 460048.54740676004,
+        "Hard constraint viol.": 0
+      },
+      "DF-GNN + Value-MPC": {
+        "Requests": 88100.0,
+        "Served": 43766.0,
+        "Expired (SLA viol.)": 44334.0,
+        "Service rate (%)": 49.677639046538026,
+        "Wait / served (min)": 1.7238267148014441,
+        "Wait / request (min)": 3.3724744608399546,
+        "Empty miles": 996.8814566031087,
+        "Empty mi / served": 0.022777531796442645,
+        "Paper reward (pickups - 0.05*mi)": 43716.15592716984,
+        "Horizon cost J (req-eq)": 45892.74407283016,
+        "Horizon cost ($)": 458927.4407283016,
+        "Hard constraint viol.": 0
+      },
+      "Oracle + Value-MPC (H=6 Bound)": {
+        "Requests": 88100.0,
+        "Served": 45309.0,
+        "Expired (SLA viol.)": 42791.0,
+        "Service rate (%)": 51.42905788876277,
+        "Wait / served (min)": 1.584122359796067,
+        "Wait / request (min)": 3.243246311010216,
+        "Empty miles": 1030.0667589823267,
+        "Empty mi / served": 0.022734263810331872,
+        "Paper reward (pickups - 0.05*mi)": 45257.496662050886,
+        "Horizon cost J (req-eq)": 44278.003337949114,
+        "Horizon cost ($)": 442780.0333794911,
+        "Hard constraint viol.": 0
+      }
+    },
+    "Upper West Side [142,143,238,239] (F=20)": {
+      "Myopic Greedy (H=1)": {
+        "Requests": 74929.0,
+        "Served": 44046.0,
+        "Expired (SLA viol.)": 30883.0,
+        "Service rate (%)": 58.7836485205995,
+        "Wait / served (min)": 1.6026426917313716,
+        "Wait / request (min)": 3.0029094209184697,
+        "Empty miles": 0.0,
+        "Empty mi / served": 0.0,
+        "Paper reward (pickups - 0.05*mi)": 44046.0,
+        "Horizon cost J (req-eq)": 32294.8,
+        "Horizon cost ($)": 322948.0,
+        "Hard constraint viol.": 0
+      },
+      "ED Heuristic Rule": {
+        "Requests": 74929.0,
+        "Served": 52056.0,
+        "Expired (SLA viol.)": 22873.0,
+        "Service rate (%)": 69.47376850084747,
+        "Wait / served (min)": 1.3127209159366835,
+        "Wait / request (min)": 2.4383082651576826,
+        "Empty miles": 3626.78403125127,
+        "Empty mi / served": 0.06967081664459947,
+        "Paper reward (pickups - 0.05*mi)": 51874.660798437435,
+        "Horizon cost J (req-eq)": 24421.039201562566,
+        "Horizon cost ($)": 244210.39201562566,
+        "Hard constraint viol.": 0
+      },
+      "Vanilla": {
+        "Requests": 74929.0,
+        "Served": 52737.0,
+        "Expired (SLA viol.)": 22192.0,
+        "Service rate (%)": 70.38262888868128,
+        "Wait / served (min)": 1.666192616189772,
+        "Wait / request (min)": 2.6535787211893926,
+        "Empty miles": 2336.216850219462,
+        "Empty mi / served": 0.04429938847904624,
+        "Paper reward (pickups - 0.05*mi)": 52620.189157489025,
+        "Horizon cost J (req-eq)": 24066.210842510976,
+        "Horizon cost ($)": 240662.10842510976,
+        "Hard constraint viol.": 0
+      },
+      "GNN + revised MPC": {
+        "Requests": 74929.0,
+        "Served": 52533.0,
+        "Expired (SLA viol.)": 22396.0,
+        "Service rate (%)": 70.11037115135662,
+        "Wait / served (min)": 1.3538156968001065,
+        "Wait / request (min)": 2.4436466521640487,
+        "Empty miles": 1745.9425702218036,
+        "Empty mi / served": 0.03323515828568335,
+        "Paper reward (pickups - 0.05*mi)": 52445.70287148891,
+        "Horizon cost J (req-eq)": 23905.697128511092,
+        "Horizon cost ($)": 239056.97128511092,
+        "Hard constraint viol.": 0
+      },
+      "GNN + Pareto Value-MPC": {
+        "Requests": 74929.0,
+        "Served": 52537.0,
+        "Expired (SLA viol.)": 22392.0,
+        "Service rate (%)": 70.11570953836298,
+        "Wait / served (min)": 1.3494299255762605,
+        "Wait / request (min)": 2.4403768901226495,
+        "Empty miles": 1673.4108369784453,
+        "Empty mi / served": 0.03185204402570465,
+        "Paper reward (pickups - 0.05*mi)": 52453.32945815108,
+        "Horizon cost J (req-eq)": 23893.570541848923,
+        "Horizon cost ($)": 238935.70541848923,
+        "Hard constraint viol.": 0
+      },
+      "DF-GNN + Value-MPC": {
+        "Requests": 74929.0,
+        "Served": 53140.0,
+        "Expired (SLA viol.)": 21789.0,
+        "Service rate (%)": 70.92047137957266,
+        "Wait / served (min)": 1.3295069627399323,
+        "Wait / request (min)": 2.3968690360207665,
+        "Empty miles": 2648.1845985828027,
+        "Empty mi / served": 0.04983410987171251,
+        "Paper reward (pickups - 0.05*mi)": 53007.59077007086,
+        "Horizon cost J (req-eq)": 23334.40922992914,
+        "Horizon cost ($)": 233344.0922992914,
+        "Hard constraint viol.": 0
+      },
+      "Oracle + Value-MPC (H=6 Bound)": {
+        "Requests": 74929.0,
+        "Served": 55124.0,
+        "Expired (SLA viol.)": 19805.0,
+        "Service rate (%)": 73.56831133473021,
+        "Wait / served (min)": 1.0646905159277267,
+        "Wait / request (min)": 2.1048592667725448,
+        "Empty miles": 2983.15920538588,
+        "Empty mi / served": 0.05411724848316305,
+        "Paper reward (pickups - 0.05*mi)": 54974.842039730705,
+        "Horizon cost J (req-eq)": 21127.957960269294,
+        "Horizon cost ($)": 211279.57960269295,
+        "Hard constraint viol.": 0
+      }
+    },
+    "Chelsea / Penn / Union Sq [68,107,186,234] (F=12)": {
+      "Myopic Greedy (H=1)": {
+        "Requests": 43557.0,
+        "Served": 23990.0,
+        "Expired (SLA viol.)": 19567.0,
+        "Service rate (%)": 55.077255091030146,
+        "Wait / served (min)": 1.3714047519799917,
+        "Wait / request (min)": 3.001469339027022,
+        "Empty miles": 0.0,
+        "Empty mi / served": 0.0,
+        "Paper reward (pickups - 0.05*mi)": 23990.0,
+        "Horizon cost J (req-eq)": 20225.0,
+        "Horizon cost ($)": 202250.0,
+        "Hard constraint viol.": 0
+      },
+      "ED Heuristic Rule": {
+        "Requests": 43557.0,
+        "Served": 28576.0,
+        "Expired (SLA viol.)": 14981.0,
+        "Service rate (%)": 65.60598755653511,
+        "Wait / served (min)": 1.3567329227323628,
+        "Wait / request (min)": 2.6097986546364536,
+        "Empty miles": 3543.3143915725595,
+        "Empty mi / served": 0.12399616431874859,
+        "Paper reward (pickups - 0.05*mi)": 28398.83428042137,
+        "Horizon cost J (req-eq)": 15933.565719578628,
+        "Horizon cost ($)": 159335.65719578628,
+        "Hard constraint viol.": 0
+      },
+      "Vanilla": {
+        "Requests": 43557.0,
+        "Served": 27836.0,
+        "Expired (SLA viol.)": 15721.0,
+        "Service rate (%)": 63.90706430654085,
+        "Wait / served (min)": 1.548713895674666,
+        "Wait / request (min)": 2.7943843699061,
+        "Empty miles": 2520.668210769165,
+        "Empty mi / served": 0.09055425387157512,
+        "Paper reward (pickups - 0.05*mi)": 27709.966589461543,
+        "Horizon cost J (req-eq)": 16709.233410538458,
+        "Horizon cost ($)": 167092.3341053846,
+        "Hard constraint viol.": 0
+      },
+      "GNN + revised MPC": {
+        "Requests": 43557.0,
+        "Served": 28585.0,
+        "Expired (SLA viol.)": 14972.0,
+        "Service rate (%)": 65.6266501366026,
+        "Wait / served (min)": 1.3361903096029386,
+        "Wait / request (min)": 2.595564432812177,
+        "Empty miles": 1633.2388715720722,
+        "Empty mi / served": 0.05713622080014246,
+        "Paper reward (pickups - 0.05*mi)": 28503.338056421395,
+        "Horizon cost J (req-eq)": 15817.561943578603,
+        "Horizon cost ($)": 158175.61943578604,
+        "Hard constraint viol.": 0
+      },
+      "GNN + Pareto Value-MPC": {
+        "Requests": 43557.0,
+        "Served": 28485.0,
+        "Expired (SLA viol.)": 15072.0,
+        "Service rate (%)": 65.39706591363041,
+        "Wait / served (min)": 1.3270142180094786,
+        "Wait / request (min)": 2.597975067153385,
+        "Empty miles": 1562.6969329094532,
+        "Empty mi / served": 0.05486034519604891,
+        "Paper reward (pickups - 0.05*mi)": 28406.865153354527,
+        "Horizon cost J (req-eq)": 15906.134846645473,
+        "Horizon cost ($)": 159061.3484664547,
+        "Hard constraint viol.": 0
+      },
+      "DF-GNN + Value-MPC": {
+        "Requests": 43557.0,
+        "Served": 28955.0,
+        "Expired (SLA viol.)": 14602.0,
+        "Service rate (%)": 66.47611176159974,
+        "Wait / served (min)": 1.3111725090657917,
+        "Wait / request (min)": 2.5478109144339602,
+        "Empty miles": 2505.638580049729,
+        "Empty mi / served": 0.08653560974096802,
+        "Paper reward (pickups - 0.05*mi)": 28829.718070997515,
+        "Horizon cost J (req-eq)": 15486.581929002487,
+        "Horizon cost ($)": 154865.81929002487,
+        "Hard constraint viol.": 0
+      },
+      "Oracle + Value-MPC (H=6 Bound)": {
+        "Requests": 43557.0,
+        "Served": 31029.0,
+        "Expired (SLA viol.)": 12528.0,
+        "Service rate (%)": 71.23768854604312,
+        "Wait / served (min)": 0.9761835702085147,
+        "Wait / request (min)": 2.13352618408063,
+        "Empty miles": 2772.244504803752,
+        "Empty mi / served": 0.08934366253516877,
+        "Paper reward (pickups - 0.05*mi)": 30890.387774759813,
+        "Horizon cost J (req-eq)": 13272.412225240187,
+        "Horizon cost ($)": 132724.12225240187,
+        "Hard constraint viol.": 0
+      }
+    }
+  }
+}
