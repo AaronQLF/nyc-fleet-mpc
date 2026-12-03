@@ -10,7 +10,7 @@ for _env_k in ("JUPYTER_DATA_DIR", "JUPYTER_CONFIG_DIR", "JUPYTER_RUNTIME_DIR", 
 import nbformat as nbf
 from nbclient import NotebookClient
 
-WORK_DIR = Path("/Users/hguessous/.gemini/antigravity/scratch/nyc_fleet_mpc")
+WORK_DIR = Path(__file__).resolve().parent
 NB_PATH = WORK_DIR / "NYC_Fleet_MPC_Revised.ipynb"
 
 
@@ -75,7 +75,7 @@ from sklearn.preprocessing import StandardScaler
 from IPython.display import display
 
 # Portable data configuration: automatically uses ./data cache if present, or raw TLC parquets
-DEFAULT_LOCAL_DATA = Path("data") if Path("data").is_dir() else Path("/Users/hguessous/.gemini/antigravity/scratch/nyc_fleet_mpc/data")
+DEFAULT_LOCAL_DATA = Path("data")
 DATA_DIR = DEFAULT_LOCAL_DATA if DEFAULT_LOCAL_DATA.is_dir() else Path(r"C:\Users\tiksh\Downloads\nyc_mpc_data")
 SAMPLE_ONLY = False
 DEFAULT_NPZ = DATA_DIR / "fleet_aggregates_26b36bb688aed8fc1bc1.npz"
@@ -1173,6 +1173,7 @@ FIG_DIR = WORK_DIR / "results" / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 print("Executing all notebook code cells sequentially in-process...", flush=True)
+os.chdir(WORK_DIR)
 ns = {"__name__": "__main__"}
 exec_num = 0
 fig_num = 0

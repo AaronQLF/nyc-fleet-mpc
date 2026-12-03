@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
-OUT_DIR = Path("/Users/hguessous/.gemini/antigravity/scratch/nyc_fleet_mpc/data")
+OUT_DIR = Path(__file__).resolve().parent / "data"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 ZONES_PRIMARY = [161, 162, 163, 237]

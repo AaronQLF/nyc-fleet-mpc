@@ -2,7 +2,6 @@
 from functools import lru_cache
 import json
 from pathlib import Path
-import sys
 import time
 import numpy as np
 import pandas as pd
@@ -10,7 +9,6 @@ from scipy.optimize import linprog
 from sklearn.neural_network import MLPRegressor
 from sklearn.preprocessing import StandardScaler
 
-sys.path.insert(0, "/Users/hguessous/.gemini/antigravity/scratch/nyc_fleet_mpc")
 from mpc_suite import (
     ORIGINAL,
     Planner,
@@ -21,8 +19,8 @@ from mpc_suite import (
     summarize_metrics,
 )
 
-DATA_DIR = Path("/Users/hguessous/.gemini/antigravity/scratch/nyc_fleet_mpc/data")
-OUT_DIR = Path("/Users/hguessous/.gemini/antigravity/scratch/nyc_fleet_mpc/results")
+DATA_DIR = Path(__file__).resolve().parent / "data"
+OUT_DIR = DATA_DIR.parent / "results"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
