@@ -75,8 +75,7 @@ from sklearn.preprocessing import StandardScaler
 from IPython.display import display
 
 # Portable data configuration: automatically uses ./data cache if present, or raw TLC parquets
-DEFAULT_LOCAL_DATA = Path("data")
-DATA_DIR = DEFAULT_LOCAL_DATA if DEFAULT_LOCAL_DATA.is_dir() else Path(r"C:\Users\tiksh\Downloads\nyc_mpc_data")
+DATA_DIR = WORK_DIR / "data"
 SAMPLE_ONLY = False
 DEFAULT_NPZ = DATA_DIR / "fleet_aggregates_26b36bb688aed8fc1bc1.npz"
 PORTABLE_CACHE = DEFAULT_NPZ if (not SAMPLE_ONLY and DEFAULT_NPZ.is_file()) else None
@@ -1157,7 +1156,7 @@ nb = nbf.v4.new_notebook(cells=cells)
 nb.metadata["kernelspec"] = {"display_name": "Python 3", "language": "python", "name": "python3"}
 nb.metadata["language_info"] = {"name": "python", "version": "3.13"}
 
-NB_PATH.write_text(nbf.writes(nb))
+NB_PATH.write_text(nbf.writes(nb), encoding="utf-8")
 print(f"Wrote unexecuted notebook ({len(cells)} cells) to {NB_PATH}", flush=True)
 
 import base64
@@ -1173,8 +1172,7 @@ FIG_DIR = WORK_DIR / "results" / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 print("Executing all notebook code cells sequentially in-process...", flush=True)
-os.chdir(WORK_DIR)
-ns = {"__name__": "__main__"}
+ns = {"__name__": "__main__", "WORK_DIR": WORK_DIR}
 exec_num = 0
 fig_num = 0
 
@@ -1235,5 +1233,5 @@ for cell_idx, cell in enumerate(nb.cells):
     print(f"  [Code cell {exec_num} / cell #{cell_idx}] completed in {time.time() - t_c:.1f}s ({len(cell.outputs)} outputs)", flush=True)
 
 nbf.validate(nb)
-NB_PATH.write_text(nbf.writes(nb))
+NB_PATH.write_text(nbf.writes(nb), encoding="utf-8")
 print(f"SUCCESS: Validated and saved executed notebook ({exec_num} code cells, {fig_num} figures) to {NB_PATH}!", flush=True)
