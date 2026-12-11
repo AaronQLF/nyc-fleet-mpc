@@ -92,8 +92,17 @@ function showMatrix() {
 studyEl("matrix-policy").addEventListener("change", showMatrix);
 showMatrix();
 
-["Demand and spatial imbalance", "Dispatch outcomes across time",
-  "Rebalancing patterns and forecast error", "Cost comparison across operating conditions"].forEach((label, index) => {
+// Captions use the study's existing chart labels, notebook findings, and limitations text.
+const figures = [
+  ["Demand and spatial imbalance", "Net outflow (pickups − dropoffs)/hr. Positive = vehicle-draining source, negative = vehicle-accumulating sink."],
+  ["Dispatch outcomes across time", "Solving each 5-minute batch myopically (Myopic Greedy H=1) eliminates empty rebalancing (0 miles) and loses 5,997 pickups (52,590 vs. 58,587 under Vanilla MPC)."],
+  ["Rebalancing patterns and forecast error", "With the same Value-MPC planner, the decision-focused forecast had higher average error than the seasonal MSE-GNN, yet it served 152 more passengers in September."],
+  ["Cost comparison across operating conditions", "Horizon cost J saved vs. Vanilla (positive = better, req-equiv). During the congestion test, the simulator drew trip durations from a lognormal distribution, but the controller planned using fixed durations."],
+];
+figures.forEach(([label, explanation], index) => {
+  const figure = document.createElement("figure");
+  const caption = document.createElement("figcaption");
+  caption.textContent = explanation;
   const link = document.createElement("a");
   link.href = `figures/figure_${index + 1}.png`;
   const image = document.createElement("img");
@@ -101,5 +110,6 @@ showMatrix();
   image.alt = label;
   image.loading = "lazy";
   link.append(image, document.createTextNode(label));
-  studyEl("figures").append(link);
+  figure.append(link, caption);
+  studyEl("figures").append(figure);
 });

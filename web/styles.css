@@ -107,6 +107,8 @@ details select { max-width: 310px; }
 .figure-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .figure-grid a { color: var(--ink); font-size: 13px; text-underline-offset: 3px; }
 .figure-grid img { width: 100%; display: block; margin-bottom: 5px; }
+.figure-grid figure { margin: 0; }
+.figure-grid figcaption { margin-top: 5px; color: #415856; font-size: 14px; line-height: 1.5; }
 @media (max-width: 760px) {
   main { padding-top: 24px; }
   header { display: grid; }
