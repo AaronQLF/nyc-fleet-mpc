@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#152e33">
+  <title>Manhattan fleet replay</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="replays.js"></script>
+  <script defer src="results.js"></script>
+  <script defer src="study.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><p class="kicker"><span class="taxi-mark" aria-hidden="true"></span> NYC Fleet MPC</p>
+        <h1>Manhattan fleet replay</h1>
+        <p class="intro">When should an empty taxi move now to meet demand five minutes from now?</p>
+      </div>
+      <a href="https://github.com/AaronQLF/nyc-fleet-mpc">Research repository ↗</a>
+    </header>
+    <nav aria-label="Experiment sections">
+      <a href="#replay">Morning replay</a><a href="#method">Experiment design</a>
+      <a href="#benchmark">September results</a><a href="#checks">Diagnostics &amp; checks</a>
+      <a href="#limitations">Limitations and future work</a>
+    </nav>
+    <div class="layout" id="replay">
+      <section class="network" aria-label="Animated fleet replay">
+        <div class="map-head"><h2>Zone network</h2><span>PRECOMPUTED REPLAY · SEP 1</span></div>
+        <svg id="map" viewBox="0 0 660 350" role="img" aria-labelledby="map-title map-desc">
+          <title id="map-title">Midtown and Upper East Side taxi network</title>
+          <desc id="map-desc">Schematic routes connect four taxi zones. Yellow dots represent passenger trips and blue rings represent empty trips. Numbers inside stations show idle taxis.</desc>
+          <defs>
+            <pattern id="streets" width="51" height="17" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)">
+              <rect x="2" y="2" width="47" height="13" rx="2" fill="#274349"/>
+            </pattern>
+            <pattern id="water" width="14" height="14" patternUnits="userSpaceOnUse">
+              <path d="M0 14 14 0" stroke="#203b44" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="660" height="350" fill="#19343a"/>
+          <rect width="660" height="350" fill="url(#streets)"/>
+          <path d="M0 0H284L116 80 84 15 0 57Z" fill="#344e47"/>
+          <path d="M660 37Q616 94 610 153T660 307Z" fill="#122b35"/>
+          <path d="M660 37Q616 94 610 153T660 307Z" fill="url(#water)"/>
+          <g id="links"></g><g id="traffic"></g><g id="stations"></g>
+        </svg>
+        <div class="legend">
+          <span><i class="passenger"></i>With passenger</span>
+          <span><i class="empty"></i>Rebalancing</span>
+          <span><b>#</b> Idle at zone</span>
+        </div>
+        <div class="transport">
+          <button id="play" type="button">Pause</button>
+          <label class="sr" for="timeline">Replay position</label>
+          <input type="range" id="timeline" min="0" value="0" step="1" max="24">
+          <output id="clock" for="timeline">08:00</output>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="setup-title">
+        <p class="kicker">Simulation</p><h2 id="setup-title">Scenario settings</h2>
+        <label for="policy">Dispatch policy</label>
+        <select id="policy"></select>
+        <label for="fleet">Fleet size</label>
+        <select id="fleet"><option value="16">16 vehicles</option><option selected value="24">24 vehicles</option><option value="32">32 vehicles</option></select>
+        <label for="demand">Trip demand</label>
+        <select id="demand"><option value="50">0.5× recorded demand</option><option selected value="100">1× recorded demand</option><option value="150">1.5× recorded demand</option></select>
+        <label for="horizon">Planning horizon</label>
+        <select id="horizon"><option value="1">5 min · current step</option><option value="3">15 min · lookahead</option><option selected value="6">30 min · lookahead</option></select>
+        <p class="note" id="policy-note"></p>
+      </section>
+    </div>
+    <section aria-labelledby="totals-title">
+      <div class="section-head"><h2 id="totals-title">Dispatch totals</h2><span>Since 08:00</span></div>
+      <div class="metrics">
+        <article><span>Requests</span><strong id="requests">—</strong></article>
+        <article><span>Picked up</span><strong id="served">—</strong></article>
+        <article><span>Expired</span><strong id="expired">—</strong></article>
+        <article><span>Empty trips</span><strong id="emptyCount">—</strong></article>
+      </div>
+    </section>
+    <section id="method" class="study-section">
+      <p class="kicker">Experiment design</p>
+      <h2>What does a better dispatch decision buy?</h2>
+      <p class="lede">The study gives each controller the same taxis and trip requests. Every five minutes the controller chooses which passengers to pick up, where to send empty vehicles, and which taxis to hold. Sending an empty taxi costs mileage now but can prevent a missed pickup later.</p>
+      <div class="method-grid">
+        <article><h3>Trip records</h3><p>The repository aggregates 201,438,045 citywide yellow-taxi records over 57 months. In September 2026, 88,100 trips began and ended inside the four study zones. The simulator treats those completed pickups as requests. The logs do not capture people who never found a taxi.</p></article>
+        <article><h3>Fleet and timing</h3><p>The monthly test starts with six single-party taxis per zone. A request can wait one extra five-minute step. A moving taxi becomes available after its route’s travel time, estimated from earlier trips. The controller replans every step across 8,640 batches, then clears the final queue.</p></article>
+        <article><h3>Training and evaluation</h3><p>The team tuned the decision-focused forecast on August 25–31 and refit the models through August 31. Learned controllers see recent pickups and historical patterns. The two oracle policies can see future requests and serve as hindsight comparisons.</p></article>
+      </div>
+      <p class="method-foot"><b>How playback works.</b> Python solves each scenario ahead of time. The browser animates its recorded decisions and adds up the counters. Change a setting to switch runs at the same time. Each run starts a fresh fleet at 08:00 on September 1, with 333 recorded requests over two hours at 1× demand. The monthly results below use each policy’s benchmark settings.</p>
+    </section>
+    <section id="benchmark" class="study-section">
+      <p class="kicker">September 2026 · Full-month simulation</p>
+      <h2>Which policies served more riders?</h2>
+      <p class="lede">In the main test, DF-GNN + Value-MPC picked up <strong>625 more passengers</strong> than historical MPC. It drove 364 additional empty miles, but the extra pickups and shorter waits lowered the overall cost by 1,014 request-equivalents.</p>
+      <div class="table-bar">
+        <div><label for="regime">Evaluation setting</label><select id="regime"></select></div>
+        <p id="regime-info"></p>
+      </div>
+      <div class="table-scroll" tabindex="0" aria-label="Policy comparison" role="region"><table id="policy-table"></table></div>
+      <p class="method-foot"><b>How to read cost J.</b> Each expired request costs 1 unit, each minute of waiting by a served passenger costs 0.02, and each empty mile costs 0.05. Lower is better. Reported wait begins after the five-minute request batch closes.</p>
+    </section>
+    <section id="checks" class="study-section">
+      <p class="kicker">Diagnostics &amp; checks</p>
+      <h2>Why forecast accuracy tells only part of the story</h2>
+      <p class="lede">With the same Value-MPC planner, the decision-focused forecast had higher average error than the seasonal MSE-GNN, yet it served 152 more passengers in September. A small forecast change can move an entire taxi to a different zone.</p>
+      <details><summary>Forecast error by lead time</summary>
+        <p>Mean absolute error in predicted requests per origin–destination pair and five-minute batch. A smaller value means a more accurate count.</p>
+        <div class="table-scroll" tabindex="0" aria-label="Forecast errors" role="region"><table id="forecast-table"></table></div>
+      </details>
+      <details><summary>Where empty taxis moved</summary>
+        <p>DF-GNN + Value-MPC changed at least one pickup or empty move in 6,028 of 8,641 decisions (69.8%) versus historical MPC. For example, it sent 129 empty taxis from Upper East Side South to Midtown East. Historical MPC sent 34 and the value-adjusted oracle sent 130.</p>
+        <label for="matrix-policy">Rebalancing policy</label><select id="matrix-policy"></select>
+        <div class="table-scroll" tabindex="0" aria-label="Empty moves between zones" role="region"><table id="matrix-table"></table></div>
+      </details>
+      <details><summary>Five limiting-case checks</summary>
+        <p>The suite replays the first two days of September under extreme assumptions. With no taxis, all requests expire. With 4,000 taxis, every request is served immediately. A prohibitive rebalancing cost and a single-step horizon each eliminate empty mileage.</p>
+        <div class="table-scroll" tabindex="0" aria-label="Limiting-case results" role="region"><table id="limits-table"></table></div>
+      </details>
+      <details><summary>Original study figures</summary><div class="figure-grid" id="figures"></div></details>
+    </section>
+    <section id="limitations" class="study-section" aria-labelledby="limitations-title">
+      <h2 id="limitations-title">Limitations and future work</h2>
+      <p class="lede">The simulation treats completed taxi pickups as a proxy for demand, so it misses riders who could not find a cab or gave up waiting. It also assumes that every rider will wait one additional five-minute interval and that an available taxi can reach any pickup in its zone immediately. These assumptions limit how closely simulated waits reflect riders’ actual experience. Travel times also affected performance. During the congestion test, the simulator drew trip durations from a lognormal distribution, but the controller planned using fixed durations. In that setting, a simple rule that distributed idle taxis more evenly served 746 more riders than our controller.</p>
+      <p class="lede">Future work could model trip durations by route and time of day and use those distributions when making dispatch decisions. A lognormal distribution can capture occasional long trips, while a scaled beta distribution can represent durations when credible lower and upper bounds are available. The controller could then compare dispatch plans across several possible travel times before committing a car. Testing these plans on additional months and neighborhoods, using request, cancellation, and pickup timestamps, would show whether accounting for uncertainty reduces passenger waits and missed pickups during congestion.</p>
+    </section>
+    <footer><a href="https://github.com/AaronQLF/nyc-fleet-mpc/blob/8617dc5/NYC_Fleet_MPC_Revised.ipynb">Executed research notebook ↗</a>
+      <a href="https://github.com/AaronQLF/nyc-fleet-mpc/blob/8617dc5/results/final_verified_results.json">Verified result data ↗</a></footer>
+    <noscript>Enable JavaScript to play the fleet simulation.</noscript>
+  </main>
+</body>
+</html>
